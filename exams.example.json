@@ -1,0 +1,25 @@
+{
+  "current_stress": "low",
+  "exams": [
+    {
+      "id": "cosc329-final",
+      "name": "COSC 329 Final",
+      "exam_date": "2026-12-14",
+      "concepts": {
+        "Bayesian inference": "hard_unmastered",
+        "Conditional probability tables": "easy_unmastered",
+        "Expected utility": "hard_mastered"
+      }
+    },
+    {
+      "id": "cosc310-final",
+      "name": "COSC 310 Final",
+      "exam_date": "2026-12-17",
+      "concepts": {
+        "Unit testing": "easy_mastered",
+        "Design patterns": "hard_mastered",
+        "Refactoring": "easy_mastered"
+      }
+    }
+  ]
+}

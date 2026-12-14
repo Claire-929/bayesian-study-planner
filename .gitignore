@@ -1,0 +1,6 @@
+/credentials.json
+/token.json
+/exams.json
+.venv/
+__pycache__/
+.DS_Store

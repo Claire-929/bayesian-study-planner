@@ -1,0 +1,5 @@
+Preferred action: light
+Selected action: light
+[Study Planner] Light review (1 hour)
+{'dateTime': '2026-12-13T14:00:00-07:00', 'timeZone': 'America/Vancouver'}
+Updated Google Calendar event

@@ -1,0 +1,5 @@
+Preferred action: rest
+Selected action: rest
+[Study Planner] Rest day
+{'date': '2026-12-14'}
+Created Google Calendar event

@@ -1,0 +1,36 @@
+
+Struggling student | Exam in 1 day(s)
+       rest  pass=27%  high stress=10%  utility=22.50
+      light  pass=40%  high stress=28%  utility=27.40
+  intensive  pass=55%  high stress=55%  utility=30.25
+  Selected intensive | Expected intensive | PASS
+
+Intermediate student | Exam in 1 day(s)
+       rest  pass=67%  high stress=10%  utility=62.50
+      light  pass=80%  high stress=28%  utility=67.40
+  intensive  pass=87%  high stress=55%  utility=62.25
+  Selected light | Expected light | PASS
+
+Advanced student | Exam in 4 day(s)
+       rest  pass=92%  high stress=2%  utility=91.10
+      light  pass=92%  high stress=18%  utility=83.90
+  intensive  pass=92%  high stress=45%  utility=71.75
+  Selected rest | Expected rest | PASS
+
+Difficulty test - easy | Exam in 1 day(s)
+       rest  pass=67%  high stress=10%  utility=62.50
+      light  pass=80%  high stress=28%  utility=67.40
+  intensive  pass=87%  high stress=55%  utility=62.25
+  Selected light | Expected light | PASS
+
+Difficulty test - hard | Exam in 1 day(s)
+       rest  pass=57%  high stress=10%  utility=52.50
+      light  pass=70%  high stress=28%  utility=57.40
+  intensive  pass=85%  high stress=55%  utility=60.25
+  Selected intensive | Expected intensive | PASS
+
+Stress test - high | Exam in 1 day(s)
+       rest  pass=57%  high stress=35%  utility=41.25
+      light  pass=70%  high stress=58%  utility=43.90
+  intensive  pass=85%  high stress=98%  utility=40.90
+  Selected light | Expected light | PASS

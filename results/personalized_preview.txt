@@ -1,0 +1,6 @@
+
+COSC 329 Final | Exam in 1 day(s)
+       rest  pass=57%  high stress=10%  utility=52.50
+      light  pass=70%  high stress=28%  utility=57.40
+  intensive  pass=85%  high stress=55%  utility=60.25
+Selected intensive

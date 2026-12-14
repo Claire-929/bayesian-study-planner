@@ -1,0 +1,71 @@
+{
+  "as_of": "2026-12-13",
+  "scenarios": [
+    {
+      "name": "Struggling student",
+      "exam_date": "2026-12-14",
+      "current_stress": "low",
+      "concepts": {
+        "Bayesian inference": "hard_unmastered",
+        "Conditional probability tables": "hard_unmastered",
+        "Expected utility": "hard_unmastered"
+      },
+      "expected_action": "intensive"
+    },
+    {
+      "name": "Intermediate student",
+      "exam_date": "2026-12-14",
+      "current_stress": "low",
+      "concepts": {
+        "Bayesian inference": "hard_unmastered",
+        "Conditional probability tables": "hard_mastered",
+        "Expected utility": "hard_mastered"
+      },
+      "expected_action": "light"
+    },
+    {
+      "name": "Advanced student",
+      "exam_date": "2026-12-17",
+      "current_stress": "low",
+      "concepts": {
+        "Bayesian inference": "hard_mastered",
+        "Conditional probability tables": "hard_mastered",
+        "Expected utility": "easy_mastered"
+      },
+      "expected_action": "rest"
+    },
+    {
+      "name": "Difficulty test - easy",
+      "exam_date": "2026-12-14",
+      "current_stress": "low",
+      "concepts": {
+        "Bayesian inference": "easy_unmastered",
+        "Conditional probability tables": "easy_unmastered",
+        "Expected utility": "hard_mastered"
+      },
+      "expected_action": "light"
+    },
+    {
+      "name": "Difficulty test - hard",
+      "exam_date": "2026-12-14",
+      "current_stress": "low",
+      "concepts": {
+        "Bayesian inference": "hard_unmastered",
+        "Conditional probability tables": "easy_unmastered",
+        "Expected utility": "hard_mastered"
+      },
+      "expected_action": "intensive"
+    },
+    {
+      "name": "Stress test - high",
+      "exam_date": "2026-12-14",
+      "current_stress": "high",
+      "concepts": {
+        "Bayesian inference": "hard_unmastered",
+        "Conditional probability tables": "easy_unmastered",
+        "Expected utility": "hard_mastered"
+      },
+      "expected_action": "light"
+    }
+  ]
+}
