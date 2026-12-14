@@ -1,0 +1,5 @@
+Sensitivity: 108 action rows
+Input grid: 256 profiles; 768 action rows
+rest: 56
+light: 148
+intensive: 52

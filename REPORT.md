@@ -27,7 +27,7 @@ In personalized mode, a JSON file provides the student's current stress and a li
 
 ## Conditional Probability Tables
 
-I hand-specified the parameters and generated the CPT columns by enumerating all parent-state combinations.
+I hand-specified the parameters and generated the CPT columns by enumerating all parent-state combinations. I used synthetic profiles for evaluation. The project involved no model training or fitting to student data.
 
 ### Exam success
 
@@ -102,13 +102,41 @@ In the difficulty comparison, changing Bayesian inference from easy to hard incr
 
 Changing only current stress from low to high left the pass probabilities unchanged. Under high current stress, the probability of high future stress was 58% for light review and 98% for intensive study. The 40-point difference outweighed the intensive session's extra pass benefit, so the recommendation switched back to light review.
 
-The utility weights also affect close decisions. For the hard, low-stress scenario, increasing the stress penalty from 45 to 60 gives expected utilities of 51.00 for rest, 53.20 for light review, and 52.00 for intensive study. This sensitivity calculation shows how a stronger preference for reducing stress could change the recommendation even with the same probability estimates.
+## Sensitivity and Input Coverage
+
+I evaluated all six fixed scenarios at stress penalty weights of 0, 25, 45,
+60, 75, and 100. I held each scenario's inputs and conditional probabilities
+fixed and changed only the utility weight. For the hard scenario under low
+current stress, the recommended action changes as follows.
+
+| Stress penalty weight | Rest utility | Light review utility | Intensive study utility | Selected action |
+| ---: | ---: | ---: | ---: | --- |
+| 45 | 52.50 | 57.40 | 60.25 | Intensive study |
+| 60 | 51.00 | 53.20 | 52.00 | Light review |
+| 75 | 49.50 | 49.00 | 43.75 | Rest |
+
+Intensive study and light review tie at a stress penalty of about 55.56.
+Light review and rest tie at about 72.22. These thresholds apply to this
+scenario's probability estimates. The planner's default penalty remains 45.
+
+I also evaluated all 256 combinations of four states for each of three
+concepts, near and later exam dates (represented by 1 and 4 days remaining),
+and low and high current stress. At the default weight, the model selected
+rest in 56 profiles, light review in 148, and intensive study in 52. In 76 of the
+128 matched pairs, changing only current stress changed the recommendation.
+These counts describe the model's behavior over equally enumerated inputs
+before applying calendar availability. They do not estimate student outcomes
+or the distribution of students in a real course.
+
+The full outputs are in
+[stress_sensitivity.csv](results/stress_sensitivity.csv) and
+[scenario_grid.csv](results/scenario_grid.csv).
 
 ## Verification
 
 ### Automated Tests
 
-All **13 automated tests passed**, including a test that runs all six decision scenarios. The tests cover CPT normalization, input validation, exam-date boundaries, the stress-only comparison, busy intervals, and fallback from an infeasible intensive session to light review or rest. Mocked Google Calendar tests verify that the first write inserts an event, replanning updates the same event, and the planner excludes its own previous entry when looking for a free time.
+All **16 automated tests passed**, including a test that runs all six decision scenarios. The tests cover CPT normalization, input validation, exam-date boundaries, the stress-only comparison, busy intervals, and fallback from an infeasible intensive session to light review or rest. Mocked Google Calendar tests verify that the first write inserts an event, replanning updates the same event, and the planner excludes its own previous entry when looking for a free time. The three Streamlit tests also cover switching stress levels, prioritizing an earlier exam, and checking calendar availability before a confirmed write. The web calendar test uses a mock service.
 
 ### Live Google Calendar Tests
 
@@ -121,14 +149,15 @@ I also tested the revised planner's personalized input mode with a **December 15
 | First | Low | Intensive study | 13:00–18:00 | Created event |
 | Second | High | Light review | 13:00–14:00 | Updated event |
 
-Both runs returned the same Google Calendar event link. This confirmed that the change in stress led to a new decision and that the program updated the original calendar event without creating a duplicate.
+Both runs returned the same Google Calendar event link. This confirmed that changing stress led the program to update the original event. The [live replan log](results/calendar_replan_live.txt) records the two outputs with the private event link removed.
 
 ### Reproduction
 
-Follow `README.md` to install the dependencies and optionally configure Google Calendar. The six fixed scenarios, personalized preview, and automated tests run without Google credentials.
+Follow `README.md` to install the dependencies and optionally configure Google Calendar. The six fixed scenarios, sensitivity and input-grid evaluations, personalized preview, and automated tests run without Google credentials. Install the web dependencies to run all 16 tests.
 
 ```bash
 python planner.py
+python evaluate.py
 python planner.py --input exams.example.json --study-date 2026-12-13
 python -m unittest discover -s tests -v
 ```
@@ -137,4 +166,4 @@ python -m unittest discover -s tests -v
 
 The CPT parameters are hand-specified teaching assumptions. The output probabilities would need to be calibrated against actual quiz, study, and exam data before being used as personal forecasts. The model uses three equally weighted concepts and coarse categories for stress, mastery, and time to the exam. It selects one exam and one action per planning date and reads availability from one calendar.
 
-Future work could update mastery estimates after study sessions, let students adjust the utility weight for stress, and allocate study time across several days and competing exams.
+Future work could update mastery estimates from quiz performance after study sessions, let students adjust the utility weight for stress, and compare the current one-day policy against a multi-day schedule. One experiment would hold exam dates and available time constant across student profiles, then compare predicted utility and missed study sessions for the two scheduling policies.

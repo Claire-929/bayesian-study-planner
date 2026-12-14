@@ -45,12 +45,15 @@ They work without Google credentials.
 
 ```bash
 python planner.py
+python evaluate.py
 python planner.py --input exams.example.json --study-date 2026-12-13
 python -m unittest discover -s tests -v
 ```
 
 - The first command evaluates six fixed scenarios and prints a PASS or FAIL
   for each expected decision.
+- The evaluation command exports a stress-weight sensitivity analysis and all
+  256 input profiles to `results/`.
 - The example-file command selects **COSC 329 Final** and prints
   `Selected intensive`.
 - The full suite runs **16 tests**, including three Streamlit tests. For a
@@ -114,16 +117,38 @@ scenarios, and interpretation.
 | `app.py` | Interactive inputs, utility comparison, and explicit calendar confirmation |
 | `model.py` | Network structure, CPTs, inference, and utility calculation |
 | `planner.py` | Scenario evaluation and personal exam selection |
+| `evaluate.py` | Reproducible stress-weight sweep and complete discrete input grid |
 | `calendar_api.py` | OAuth, availability checks, and calendar event creation or updating |
 | `scenarios.json`, `exams.example.json` | Six fixed test scenarios and a multi-exam example |
 | `tests/` | Model, scheduling, calendar adapter, and web interface tests |
-| `results/` | Saved scenario output and calendar demonstration evidence |
+| `results/` | Scenario output, evaluation CSVs, automated test log, and calendar evidence |
+
+## Feature and verification checklist
+
+| Project requirement | How to demonstrate it | Passing criterion and evidence |
+| --- | --- | --- |
+| Model three concepts and compute action utility | Run `python planner.py` | All CPT columns sum to 1. Each action has two inferred outcome probabilities and an expected utility. All six decisions match the expected actions in [scenarios.json](scenarios.json). See [scenario output](results/scenario_results.txt). |
+| Change exam priority and personalize the plan | Run the sample JSON command or add a second exam in Streamlit | The earlier upcoming exam is selected. Changing only stress switches the hard preset from intensive study to review. Examples are in [exams.example.json](exams.example.json) and [web tests](tests/test_web_demo.py). |
+| Avoid calendar conflicts and choose a feasible action | Reproduce the conflict test on a test calendar, or run the unit suite | A one-hour review moves past a busy class. An infeasible five-hour block falls back to a shorter feasible action or rest. See [conflict evidence](results/calendar_conflict_test.txt) and [workflow tests](tests/test_workflow.py). |
+| Create or update the calendar plan | Read the live command-line result or follow the web walkthrough | Low stress creates a five-hour event. Changing only current stress to high updates that same event to one hour. See the [live replan log](results/calendar_replan_live.txt). |
+| Reproduce the evaluation and test run | Run `python evaluate.py` and the unittest command | The evaluation writes 108 sensitivity action rows and 768 grid action rows. The [test log](results/unit_tests.txt) reports 16 tests and OK when web dependencies are installed. |
+
+## Project status and known limitations
 
 All six scenario checks and all 16 automated tests passed with the web
 dependencies installed. The web calendar confirmation test uses a mock
 service. The live command-line demo used Google Calendar and updated the
 same event from five hours to one hour after changing only current stress.
 
-The CPTs are hand-specified assumptions. The app plans one action for one
-exam per day and reads availability from one calendar. The Streamlit demo
-runs locally. pgmpy may print an upstream deprecation warning during import.
+- The Streamlit demo runs locally. The app plans one action for one exam on
+  the selected date and checks availability on the specified calendar.
+- Web exam identity follows its input slot, so keep the same exam in that
+  slot when updating its calendar plan.
+- The web interface excludes elapsed time when planning for today. The
+  command-line scheduler searches the entire 13:00–21:00 window on the
+  chosen date. Use a future date or the web interface for live scheduling
+  if part of today's window has already elapsed.
+- Availability checks and Google Calendar writes are separate operations.
+  Events added between a check and a write can still introduce a conflict.
+- The CPTs are hand-specified assumptions. pgmpy may print an upstream
+  deprecation warning during import.

@@ -1,10 +1,11 @@
-/Users/clairexu/Desktop/BayesianStudyPlanner 2/.venv/lib/python3.12/site-packages/pgmpy/estimators/__init__.py:4: FutureWarning: `pgmpy.estimators.StructureScore` is deprecated and will be removed in v1.3.0. Use `pgmpy.structure_score` instead.
-  from .StructureScore import (
 test_five_hours_do_not_fit_but_one_hour_does (test_planner.PlannerTests.test_five_hours_do_not_fit_but_one_hour_does) ... ok
 test_probability_tables_are_valid (test_planner.PlannerTests.test_probability_tables_are_valid) ... ok
 test_rest_event_covers_exactly_one_calendar_day (test_planner.PlannerTests.test_rest_event_covers_exactly_one_calendar_day) ... ok
 test_scenarios_choose_expected_actions (test_planner.PlannerTests.test_scenarios_choose_expected_actions) ... ok
 test_study_slot_moves_after_busy_event (test_planner.PlannerTests.test_study_slot_moves_after_busy_event) ... ok
+ok
+ok
+ok
 test_busy_reader_keeps_all_day_class_and_ignores_own_plan (test_workflow.WorkflowTests.test_busy_reader_keeps_all_day_class_and_ignores_own_plan) ... ok
 test_calendar_constraint_falls_back_to_light_or_rest (test_workflow.WorkflowTests.test_calendar_constraint_falls_back_to_light_or_rest) ... ok
 test_deadline_boundary_and_expired_exam (test_workflow.WorkflowTests.test_deadline_boundary_and_expired_exam) ... ok
@@ -15,6 +16,6 @@ test_replanning_updates_same_event_and_preserves_exam_identity (test_workflow.Wo
 test_select_exam_prioritizes_deadline_and_ignores_past_exam (test_workflow.WorkflowTests.test_select_exam_prioritizes_deadline_and_ignores_past_exam) ... ok
 
 ----------------------------------------------------------------------
-Ran 13 tests in 0.076s
+Ran 16 tests in 1.363s
 
 OK

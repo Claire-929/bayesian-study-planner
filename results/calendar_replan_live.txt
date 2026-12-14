@@ -1,0 +1,24 @@
+Live Google Calendar replan from the macOS terminal
+Planning date: 2026-12-15 (America/Vancouver)
+Exam: COSC 329 Final (2026-12-16)
+Command used for both runs:
+python calendar_api.py --input exams.json --study-date 2026-12-15 --write
+
+Run 1 — current stress: low
+Exam: COSC 329 Final (2026-12-16)
+Preferred action: intensive
+Selected action: intensive
+[Study Planner] Intensive study (5 hours)
+{'dateTime': '2026-12-15T13:00:00-07:00', 'timeZone': 'America/Vancouver'}
+Created Google Calendar event
+
+Run 2 — current stress: high
+Exam: COSC 329 Final (2026-12-16)
+Preferred action: light
+Selected action: light
+[Study Planner] Light review (1 hour)
+{'dateTime': '2026-12-15T13:00:00-07:00', 'timeZone': 'America/Vancouver'}
+Updated Google Calendar event
+
+The terminal printed the same event link for both runs. Event links,
+the calendar identifier, and machine-specific import output are omitted.
