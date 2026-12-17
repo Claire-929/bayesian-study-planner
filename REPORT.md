@@ -136,7 +136,7 @@ The full outputs are in
 
 ### Automated Tests
 
-All **16 automated tests passed**, including a test that runs all six decision scenarios. The tests cover CPT normalization, input validation, exam-date boundaries, the stress-only comparison, busy intervals, and fallback from an infeasible intensive session to light review or rest. Mocked Google Calendar tests verify that the first write inserts an event, replanning updates the same event, and the planner excludes its own previous entry when looking for a free time. The three Streamlit tests also cover switching stress levels, prioritizing an earlier exam, and checking calendar availability before a confirmed write. The web calendar test uses a mock service.
+All **17 automated tests passed**, including a test that runs all six decision scenarios. The tests cover CPT normalization, input validation, exam-date boundaries, the stress-only comparison, busy intervals, and fallback from an infeasible intensive session to light review or rest. Mocked Google Calendar tests verify that the first write inserts an event, replanning updates the same event, and the planner excludes its own previous entry when looking for a free time. The three Streamlit tests also cover switching stress levels, prioritizing an earlier exam, and checking calendar availability before a confirmed write. The web calendar test uses a mock service. The evaluation test recomputes all 256 profiles, checks that each has three unique actions and valid probabilities, verifies the utility calculation within the rounding tolerance, and checks that the recommended action has maximum utility.
 
 ### Live Google Calendar Tests
 
@@ -153,7 +153,7 @@ Both runs returned the same Google Calendar event link. This confirmed that chan
 
 ### Reproduction
 
-Follow `README.md` to install the dependencies and optionally configure Google Calendar. The six fixed scenarios, sensitivity and input-grid evaluations, personalized preview, and automated tests run without Google credentials. Install the web dependencies to run all 16 tests.
+Follow `README.md` to install the dependencies and optionally configure Google Calendar. The six fixed scenarios, sensitivity and input-grid evaluations, personalized preview, and automated tests run without Google credentials. Install the web dependencies to run all 17 tests.
 
 ```bash
 python planner.py

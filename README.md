@@ -56,7 +56,7 @@ python -m unittest discover -s tests -v
   256 input profiles to `results/`.
 - The example-file command selects **COSC 329 Final** and prints
   `Selected intensive`.
-- The full suite runs **16 tests**, including three Streamlit tests. For a
+- The full suite runs **17 tests**, including three Streamlit tests and one evaluation test that recomputes all 256 profiles. For a
   command-line-only install, use `requirements.txt` in place of
   `requirements-web.txt`. The three web tests will be skipped.
 
@@ -131,11 +131,11 @@ scenarios, and interpretation.
 | Change exam priority and personalize the plan | Run the sample JSON command or add a second exam in Streamlit | The earlier upcoming exam is selected. Changing only stress switches the hard preset from intensive study to review. Examples are in [exams.example.json](exams.example.json) and [web tests](tests/test_web_demo.py). |
 | Avoid calendar conflicts and choose a feasible action | Reproduce the conflict test on a test calendar, or run the unit suite | A one-hour review moves past a busy class. An infeasible five-hour block falls back to a shorter feasible action or rest. See [conflict evidence](results/calendar_conflict_test.txt) and [workflow tests](tests/test_workflow.py). |
 | Create or update the calendar plan | Read the live command-line result or follow the web walkthrough | Low stress creates a five-hour event. Changing only current stress to high updates that same event to one hour. See the [live replan log](results/calendar_replan_live.txt). |
-| Reproduce the evaluation and test run | Run `python evaluate.py` and the unittest command | The evaluation writes 108 sensitivity action rows and 768 grid action rows. The [test log](results/unit_tests.txt) reports 16 tests and OK when web dependencies are installed. |
+| Reproduce the evaluation and test run | Run `python evaluate.py` and the unittest command | The evaluation writes 108 sensitivity action rows and 768 grid action rows. The [test log](results/unit_tests.txt) reports 17 tests and OK when web dependencies are installed. |
 
 ## Project status and known limitations
 
-All six scenario checks and all 16 automated tests passed with the web
+All six scenario checks and all 17 automated tests passed with the web
 dependencies installed. The web calendar confirmation test uses a mock
 service. The live command-line demo used Google Calendar and updated the
 same event from five hours to one hour after changing only current stress.

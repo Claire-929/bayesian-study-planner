@@ -1,3 +1,4 @@
+test_all_256_profiles_choose_the_highest_utility_action (test_evaluation.EvaluationTests.test_all_256_profiles_choose_the_highest_utility_action) ... ok
 test_five_hours_do_not_fit_but_one_hour_does (test_planner.PlannerTests.test_five_hours_do_not_fit_but_one_hour_does) ... ok
 test_probability_tables_are_valid (test_planner.PlannerTests.test_probability_tables_are_valid) ... ok
 test_rest_event_covers_exactly_one_calendar_day (test_planner.PlannerTests.test_rest_event_covers_exactly_one_calendar_day) ... ok
@@ -16,6 +17,6 @@ test_replanning_updates_same_event_and_preserves_exam_identity (test_workflow.Wo
 test_select_exam_prioritizes_deadline_and_ignores_past_exam (test_workflow.WorkflowTests.test_select_exam_prioritizes_deadline_and_ignores_past_exam) ... ok
 
 ----------------------------------------------------------------------
-Ran 16 tests in 1.363s
+Ran 17 tests in 1.600s
 
 OK
